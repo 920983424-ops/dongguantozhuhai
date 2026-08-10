@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>东莞 → 珠海 自驾休闲攻略（3-5天）</title>
+<style>
+  :root{
+    --sea:#0e7f9e; --sea-deep:#0a5a72; --sand:#fdf6e3; --coral:#ff6b6b;
+    --ink:#2b3a42; --muted:#6b7b83;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{
+    font-family:"PingFang SC","Microsoft YaHei",system-ui,sans-serif;
+    color:var(--ink); line-height:1.75; background:#f4f8fa;
+  }
+  .wrap{max-width:900px;margin:0 auto;padding:0 20px;}
+
+  /* Hero */
+  .hero{
+    background:linear-gradient(135deg,#0a5a72 0%,#0e7f9e 55%,#38b6d8 100%);
+    color:#fff;padding:70px 0 60px;text-align:center;position:relative;overflow:hidden;
+  }
+  .hero::after{
+    content:"";position:absolute;bottom:-40px;left:-5%;width:110%;height:90px;
+    background:radial-gradient(circle at 20% 0%, rgba(255,255,255,.25) 0, transparent 45%),
+               radial-gradient(circle at 70% 30%, rgba(255,255,255,.18) 0, transparent 40%);
+  }
+  .hero .tag{display:inline-block;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.4);
+    padding:6px 16px;border-radius:30px;font-size:14px;letter-spacing:1px;margin-bottom:18px;}
+  .hero h1{font-size:40px;font-weight:800;letter-spacing:2px;text-shadow:0 2px 12px rgba(0,0,0,.25);}
+  .hero p{margin-top:14px;font-size:17px;opacity:.95;}
+  .hero .meta{margin-top:22px;font-size:14px;opacity:.85;display:flex;gap:18px;justify-content:center;flex-wrap:wrap;}
+  .hero .meta span{background:rgba(0,0,0,.18);padding:4px 14px;border-radius:20px;}
+
+  /* Quick facts */
+  .facts{background:var(--sand);border-radius:16px;margin:30px 0;padding:26px 28px;
+    box-shadow:0 4px 16px rgba(0,0,0,.06);}
+  .facts h2{color:var(--sea-deep);font-size:20px;margin-bottom:16px;}
+  .facts-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;}
+  .fact{background:#fff;border-radius:12px;padding:16px;border-left:4px solid var(--sea);}
+  .fact b{display:block;font-size:15px;color:var(--sea-deep);margin-bottom:4px;}
+  .fact span{font-size:14px;color:var(--muted);}
+
+  section{margin:44px 0;}
+  .sec-title{display:flex;align-items:center;gap:12px;margin-bottom:20px;}
+  .sec-title .num{background:var(--sea);color:#fff;width:38px;height:38px;border-radius:50%;
+    display:flex;align-items:center;justify-content:center;font-weight:800;font-size:17px;flex-shrink:0;}
+  .sec-title h2{font-size:26px;color:var(--sea-deep);}
+
+  /* Day cards */
+  .day{background:#fff;border-radius:16px;padding:24px 26px;margin-bottom:20px;
+    box-shadow:0 4px 16px rgba(0,0,0,.06);border:1px solid #e6eef2;}
+  .day-img{width:100%;height:200px;object-fit:cover;border-radius:12px;margin:0 0 16px;display:block;}
+  .nav-box{background:#eaf6fb;border:1px solid #cfe8f2;border-radius:10px;padding:12px 16px;margin:14px 0;display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:14.5px;}
+  .nav-box .ico{font-size:18px;}
+  .nav-box b{color:var(--sea-deep);}
+  .nav-box a{color:var(--sea);font-weight:700;text-decoration:none;border-bottom:2px solid var(--sea);margin-left:auto;}
+  .nav-box a:hover{color:var(--coral);border-color:var(--coral);}
+  .day-head{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:14px;
+    border-bottom:2px dashed #d6e6ec;padding-bottom:12px;}
+  .day-head h3{font-size:20px;color:var(--sea-deep);}
+  .day-head .badge{background:#eaf6fb;color:var(--sea);font-size:13px;padding:4px 12px;border-radius:20px;font-weight:600;}
+  .day ul{list-style:none;}
+  .day li{padding:8px 0 8px 26px;position:relative;font-size:15.5px;}
+  .day li::before{content:"◆";position:absolute;left:0;top:9px;color:var(--coral);font-size:11px;}
+  .day li b{color:var(--sea-deep);}
+  .day li .t{display:inline-block;background:#f0f7fa;color:var(--sea);border-radius:6px;padding:1px 8px;font-size:13px;margin-right:6px;}
+
+  /* Info cards (tips) */
+  .tip-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;}
+  .tip{background:#fff;border-radius:14px;padding:20px 22px;box-shadow:0 4px 14px rgba(0,0,0,.06);border-top:4px solid var(--sea);}
+  .tip h3{font-size:17px;color:var(--sea-deep);margin-bottom:10px;}
+  .tip ul{list-style:none;}
+  .tip li{font-size:14.5px;color:#41545c;padding:5px 0;padding-left:20px;position:relative;}
+  .tip li::before{content:"•";position:absolute;left:2px;color:var(--coral);font-weight:800;}
+
+  /* Budget table */
+  table{width:100%;border-collapse:collapse;background:#fff;border-radius:12px;overflow:hidden;
+    box-shadow:0 4px 14px rgba(0,0,0,.06);}
+  th,td{padding:12px 16px;text-align:left;font-size:14.5px;border-bottom:1px solid #eef3f6;}
+  th{background:var(--sea);color:#fff;font-weight:700;}
+  tr:last-child td{border-bottom:none;}
+  .total td{background:#eaf6fb;font-weight:700;color:var(--sea-deep);}
+
+  /* Route */
+  .route{display:flex;align-items:center;gap:12px;flex-wrap:wrap;background:#fff;border-radius:14px;
+    padding:22px 26px;box-shadow:0 4px 14px rgba(0,0,0,.06);}
+
+  /* Images */
+  .img-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px;margin:20px 0;}
+  .img-card{border-radius:14px;overflow:hidden;box-shadow:0 4px 14px rgba(0,0,0,.10);position:relative;}
+  .img-card img{width:100%;height:190px;object-fit:cover;display:block;}
+  .img-card .cap{position:absolute;left:0;right:0;bottom:0;background:linear-gradient(transparent,rgba(0,0,0,.65));
+    color:#fff;padding:26px 14px 10px;font-size:13.5px;font-weight:600;}
+  .route .node{background:#eaf6fb;color:var(--sea-deep);font-weight:700;padding:8px 16px;border-radius:10px;}
+  .route .arrow{color:var(--coral);font-weight:800;}
+
+  footer{background:var(--sea-deep);color:#cfe8f2;text-align:center;padding:26px;font-size:13.5px;margin-top:50px;}
+
+  @media(max-width:600px){
+    .hero h1{font-size:30px;}
+    .day-head{flex-direction:column;align-items:flex-start;}
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="wrap">
+    <div class="tag">🚗 自驾 · 4人 · 休闲慢游</div>
+    <h1>东莞 → 珠海 自驾旅游攻略</h1>
+    <p>沿着海岸线，吹着海风，把日子过成度假</p>
+    <div class="meta">
+      <span>🗓 3-5 天可调</span>
+      <span>👨‍👩‍👧‍👦 4 人出行</span>
+      <span>🚙 自驾往返</span>
+      <span>💤 轻松不赶路</span>
+    </div>
+  </div>
+</div>
+
+<div class="wrap">
+
+  <!-- 快速信息 -->
+  <div class="facts">
+    <h2>📌 出发前速览</h2>
+    <div class="facts-grid">
+      <div class="fact"><b>总里程</b><span>单程约 130-150 km</span></div>
+      <div class="fact"><b>车程时间</b><span>约 2 - 2.5 小时</span></div>
+      <div class="fact"><b>最佳季节</b><span>10月-次年4月（不晒不潮）</span></div>
+      <div class="fact"><b>主要高速</b><span>广澳高速 / 西部沿海高速</span></div>
+    </div>
+  </div>
+
+  <!-- 行车路线 -->
+  <section>
+    <div class="sec-title"><div class="num">🚗</div><h2>行车路线</h2></div>
+    <div class="route">
+      <div class="node">东莞市区</div><div class="arrow">→</div>
+      <div class="node">广澳高速 G4W</div><div class="arrow">→</div>
+      <div class="node">西部沿海高速</div><div class="arrow">→</div>
+      <div class="node">珠海市区</div>
+    </div>
+    <p style="margin-top:14px;font-size:14.5px;color:var(--muted);">
+      💡 走广澳高速最顺，导航设「珠海情侣路」即可。避开早高峰（7-9点）和周五晚高峰出发更省心。珠海市内停车位紧张，建议酒店选带免费停车场的。
+    </p>
+
+    <!-- 图片画廊（珠海实景） -->
+    <div class="img-grid">
+      <div class="img-card"><img src="珠海攻略图片/zhuhai-fisher-2.jpg" alt="珠海渔女" loading="lazy"><div class="cap">🗿 珠海渔女</div></div>
+      <div class="img-card"><img src="珠海攻略图片/qinlvl-1.jpg" alt="情侣路" loading="lazy"><div class="cap">🌊 情侣路</div></div>
+      <div class="img-card"><img src="珠海攻略图片/riyuebei-1.jpg" alt="日月贝歌剧院" loading="lazy"><div class="cap">🐚 日月贝歌剧院</div></div>
+      <div class="img-card"><img src="珠海攻略图片/changlong-1.jpg" alt="长隆海洋王国" loading="lazy"><div class="cap">🎡 长隆海洋王国</div></div>
+      <div class="img-card"><img src="珠海攻略图片/island-1.jpg" alt="外伶仃岛" loading="lazy"><div class="cap">🏝 外伶仃岛</div></div>
+      <div class="img-card"><img src="珠海攻略图片/guzhen-1.jpg" alt="唐家湾古镇" loading="lazy"><div class="cap">🏘 唐家湾古镇</div></div>
+      <div class="img-card"><img src="珠海攻略图片/haixian-1.jpg" alt="珠海海鲜" loading="lazy"><div class="cap">🦐 珠海海鲜</div></div>
+    </div>
+  </section>
+
+  <!-- 行程安排 -->
+  <section>
+    <div class="sec-title"><div class="num">1</div><h2>行程安排（轻松版 · 可拆成 3-5 天）</h2></div>
+
+    <div class="day">
+      <div class="day-head"><h3>Day 1 · 出发 + 情侣路 + 珠海渔女</h3><span class="badge">轻松开局</span></div>
+      <img class="day-img" src="珠海攻略图片/zhuhai-fisher-1.jpg" alt="珠海渔女实景" loading="lazy">
+      <ul>
+        <li><span class="t">09:00</span><b>东莞出发</b>，一路向南，中途可在高速服务区休息</li>
+        <li><span class="t">12:00</span>抵达珠海，先到酒店<b>寄存行李、吃午饭</b>（推荐附近粤式茶楼）</li>
+        <li><span class="t">15:00</span>沿着<b>情侣路</b>自驾兜风，沿途海景超治愈</li>
+        <li><span class="t">16:30</span>打卡<b>珠海渔女</b>雕塑 + <b>爱情邮局</b>，看夕阳</li>
+        <li><span class="t">18:30</span>晚餐：<b>湾仔海鲜街</b>或市区口碑海鲜餐厅，人均约80-120</li>
+      </ul>
+      <div class="nav-box"><span class="ico">📍</span><div><b>导航地点：</b>珠海渔女（香洲区情侣中路·野狸岛旁）；爱情邮局（情侣中路）；湾仔海鲜街（香洲区湾仔镇）</div><a href="https://uri.amap.com/search?keyword=珠海渔女" target="_blank" rel="noopener">高德导航 →</a></div>
+    </div>
+
+    <div class="day">
+      <div class="day-head"><h3>Day 2 · 珠海长隆海洋王国（可选）</h3><span class="badge">重头戏</span></div>
+      <img class="day-img" src="珠海攻略图片/changlong-1.jpg" alt="珠海长隆海洋王国实景" loading="lazy">
+      <ul>
+        <li><span class="t">09:30</span>自驾前往<b>长隆海洋王国</b>（横琴），约40分钟，停车方便</li>
+        <li><span class="t">10:00</span>鲸鲨馆、企鹅馆、白鲸剧场，一天玩得满满当当</li>
+        <li><span class="t">19:00</span>晚上看<b>烟花秀/灯光秀</b>，值回票价</li>
+        <li>🎫 门票建议提前在官网/OTA购买，4人套票更划算</li>
+        <li>💤 若不想太累，这一天可换成<b>横琴环岛骑行</b>或泡温泉</li>
+      </ul>
+      <div class="nav-box"><span class="ico">📍</span><div><b>导航地点：</b>珠海长隆海洋王国（横琴新区富祥湾·长隆大道1号）</div><a href="https://uri.amap.com/search?keyword=珠海长隆海洋王国" target="_blank" rel="noopener">高德导航 →</a></div>
+    </div>
+
+    <div class="day">
+      <div class="day-head"><h3>Day 3 · 外伶仃岛 / 东澳岛（可选）</h3><span class="badge">海岛游</span></div>
+      <img class="day-img" src="珠海攻略图片/island-1.jpg" alt="外伶仃岛实景" loading="lazy">
+      <ul>
+        <li>上午从<b>香洲港/九洲港</b>坐船，约1-1.5小时到海岛</li>
+        <li>岛上：<b>环岛徒步、浮潜、吃海鲜</b>，人少景美</li>
+        <li>⚠️ 船票需提前预定，旺季紧张；晕船的话备好药</li>
+        <li>💤 如果不想坐船，这一天可在市区<b>逛街+泡吧+吃甜品</b>躺平</li>
+      </ul>
+      <div class="nav-box"><span class="ico">📍</span><div><b>导航地点：</b>香洲港/九洲港码头（乘船点）；外伶仃岛、东澳岛（需坐船约1-1.5小时）</div><a href="https://uri.amap.com/search?keyword=珠海香洲港" target="_blank" rel="noopener">高德导航 →</a></div>
+    </div>
+
+    <div class="day">
+      <div class="day-head"><h3>Day 4 · 唐家湾古镇 + 野狸岛（可选）</h3><span class="badge">文艺休闲</span></div>
+      <img class="day-img" src="珠海攻略图片/guzhen-1.jpg" alt="唐家湾古镇实景" loading="lazy">
+      <ul>
+        <li><span class="t">上午</span><b>唐家湾古镇</b>，老建筑+咖啡店，慢慢逛很舒服</li>
+        <li><span class="t">下午</span><b>野狸岛</b>骑行/散步，可远眺港珠澳大桥</li>
+        <li><span class="t">傍晚</span><b>日月贝歌剧院</b>夜景超美，拍照圣地</li>
+      </ul>
+      <div class="nav-box"><span class="ico">📍</span><div><b>导航地点：</b>唐家湾古镇（香洲区唐家湾镇）；日月贝·珠海大剧院（香洲区野狸岛）</div><a href="https://uri.amap.com/search?keyword=珠海大剧院日月贝" target="_blank" rel="noopener">高德导航 →</a></div>
+    </div>
+
+    <div class="day">
+      <div class="day-head"><h3>Day 5 · 采购 + 返程东莞</h3><span class="badge">收尾</span></div>
+      <img class="day-img" src="珠海攻略图片/haixian-1.jpg" alt="珠海海鲜街实景" loading="lazy">
+      <ul>
+        <li><span class="t">上午</span>睡到自然醒，吃个<b>珠海早茶</b></li>
+        <li><span class="t">11:00</span>海鲜市场/特产店<b>买点干货特产</b>（蚝干、虾酱等）</li>
+        <li><span class="t">13:00</span>午饭后<b>驾车返程</b>，避开晚高峰到家</li>
+      </ul>
+      <div class="nav-box"><span class="ico">📍</span><div><b>导航地点：</b>返程设「东莞市」即可，走广澳高速 G4W 原路返回</div><a href="https://uri.amap.com/direction?from=珠海&to=东莞&mode=car" target="_blank" rel="noopener">高德导航 →</a></div>
+    </div>
+
+    <p style="font-size:14px;color:var(--muted);margin-top:8px;">
+      ⏱ 灵活建议：时间紧选「Day1+Day2+Day5」=3天；想放松就全部走完=5天。每天只排1-2个点，绝不赶场。
+    </p>
+  </section>
+
+  <!-- 美食 -->
+  <section>
+    <div class="sec-title"><div class="num">2</div><h2>珠海必吃</h2></div>
+    <div class="tip-grid">
+      <div class="tip"><h3>🦐 海鲜</h3><ul>
+        <li>湾仔海鲜街（现买现加工）</li>
+        <li>横琴蚝（又大又鲜）</li>
+        <li>姜葱炒蟹、白灼虾、清蒸鱼</li>
+      </ul></div>
+      <div class="tip"><h3>🥟 粤式早茶</h3><ul>
+        <li>虾饺、烧卖、肠粉、凤爪</li>
+        <li>推荐本地老字号茶楼</li>
+      </ul></div>
+      <div class="tip"><h3>🍮 甜品小食</h3><ul>
+        <li>糖水铺的杨枝甘露</li>
+        <li>蛋挞、双皮奶</li>
+        <li>街头小吃：鱼蛋、牛杂</li>
+      </ul></div>
+    </div>
+  </section>
+
+  <!-- 费用预算 -->
+  <section>
+    <div class="sec-title"><div class="num">3</div><h2>费用预算（4人 · 按3天估算）</h2></div>
+    <table>
+      <tr><th>项目</th><th>说明</th><th>预估费用</th></tr>
+      <tr><td>🚙 油费+高速费</td><td>往返约300km，油费约¥200 + 过路费约¥150</td><td>约 ¥350</td></tr>
+      <tr><td>🏨 住宿</td><td>2晚，经济型标间×2间，约¥250/间/晚</td><td>约 ¥1000</td></tr>
+      <tr><td>🍽 餐饮</td><td>3天，人均约¥150/天</td><td>约 ¥1800</td></tr>
+      <tr><td>🎢 门票/游玩</td><td>长隆等（可选），人均约¥300-500</td><td>约 ¥1200-2000</td></tr>
+      <tr class="total"><td>💰 合计</td><td>丰俭由人</td><td>约 ¥4300-5200</td></tr>
+    </table>
+  </section>
+
+  <!-- 实用贴士 -->
+  <section>
+    <div class="sec-title"><div class="num">4</div><h2>实用小贴士</h2></div>
+    <div class="tip-grid">
+      <div class="tip"><h3>🚗 自驾提醒</h3><ul>
+        <li>出发前检查胎压、油量、刹车</li>
+        <li>珠海部分景区停车费较高，可停周边再步行</li>
+        <li>导航开实时路况，避开高峰</li>
+      </ul></div>
+      <div class="tip"><h3>🌤 出行准备</h3><ul>
+        <li>海边早晚温差大，带件薄外套</li>
+        <li>防晒霜、帽子、墨镜必备</li>
+        <li>海岛游提前查船班和天气</li>
+      </ul></div>
+      <div class="tip"><h3>👨‍👩‍👧‍👦 4人出行</h3><ul>
+        <li>车型选SUV或MPV更宽敞</li>
+        <li>提前定好住宿，避免旺季满房</li>
+        <li>行程留白，睡到自然醒才是休闲</li>
+      </ul></div>
+    </div>
+  </section>
+
+</div>
+
+<footer>
+  东莞 → 珠海 · 自驾休闲攻略 🚗 · 祝你们玩得开心，吃好睡好！
+</footer>
+
+</body>
+</html>
